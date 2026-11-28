@@ -161,6 +161,18 @@ select{font:inherit;font-size:16px;font-weight:700;color:#4e5968;background:#f7f
 .memo .partdot i{width:5px;height:5px;border-radius:50%}
 .empty{background:#fff;border:1px dashed #e2e6ea;border-radius:16px;padding:22px 16px;text-align:center;font-size:12.5px;color:#9aa3ad;font-weight:600;line-height:1.6}
 
+/* wishlist */
+.wish{background:#fff;border:1px solid #eceff2;border-radius:16px;padding:13px 14px}
+.wish+.wish{margin-top:9px}
+.wtag{display:inline-block;font-size:10.5px;font-weight:800;color:#e07b00;background:#fff5e6;padding:3px 8px;border-radius:999px;margin-bottom:7px}
+.wish b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.42}
+.wish p{margin:5px 0 0;font-size:12.5px;color:#6b7684;line-height:1.6}
+.wish .wfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.wish .wfoot small{font-size:11px;color:#9aa3ad;font-weight:600}
+.wlink{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#2b6fd6;background:#f4f8ff;border-radius:11px;padding:9px 12px;text-decoration:none;white-space:nowrap}
+.wlink:active{opacity:.72}
+.task .wlink{margin-top:10px}
+
 /* footer */
 .foot{margin:22px 4px 6px;font-size:11px;color:#adb5bd;font-weight:600;line-height:1.7;text-align:center}
 
@@ -251,7 +263,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <h2 class="sec-title">급한 순서 <span>D-day 자동 계산</span></h2>
       <div id="urgentList"></div>
 
-      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-11-28 07:30 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
+      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-11-28 09:35 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
     </section>
 
     <!-- 회의실 -->
@@ -318,6 +330,9 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
         <p>적은 메모는 이 기기에 저장되고, 백업 파일에도 함께 담겨요.</p>
       </div>
 
+      <h2 class="sec-title">추후 구매 위시 <span id="wishCount"></span></h2>
+      <div id="wishList"></div>
+
       <div class="memo-form" style="margin-top:14px">
         <textarea id="memoInput" placeholder="예) 이번 주 안에 확인할 일을 적어 보세요"></textarea>
         <div class="memo-tools">
@@ -358,8 +373,8 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
 (function(){
 "use strict";
 
-/* ---------- 데이터 (공개용 · 2026-11-28 07:30 KST 기준, 개인 정보 일반화) ---------- */
-var BASE_TIME = "2026-11-28 07:30 KST";
+/* ---------- 데이터 (공개용 · 2026-11-28 09:35 KST 기준, 개인 정보 일반화) ---------- */
+var BASE_TIME = "2026-11-28 09:35 KST";
 
 var PARTS = [
   {id:"hq", name:"지휘실", tag:"방구 본부 · 총괄", color:"#1b2430",
@@ -448,7 +463,13 @@ var PARTS = [
       n:"아이폰 사파리에서 청구 포털 열어 청구"},
      {t:"24S 탈퇴 답장", s:"wait",
       d:"안 쓰는 사이트를 정리할 때 요청한 24S 탈퇴 답장을 12시간마다 확인하고 있어요.",
-      n:"답장이 오면 회원 탈퇴 완료 확인"}
+      n:"답장이 오면 회원 탈퇴 완료 확인"},
+     {t:"위시 · 부띠크 H 벨트 울코트 (wc007)", s:"info",
+      d:"울 100% / 블랙·화이트 / S·M. 추후 구매하려고 링크만 보관해 뒀어요.",
+      u:"https://boutiqueh7.shop.blogpay.co.kr/good/product_view?goodNum=3712110"},
+     {t:"위시 · 삭스유스 양말", s:"info",
+      d:"무압박·이중쿠션·히트 극세사·페이크삭스 세트. 추후 구매하려고 보관해 뒀어요.",
+      u:"https://socksyouth.kr/category/%EC%A0%9C%ED%92%88/42/"}
    ]},
 
   {id:"lounge", name:"라운지", tag:"방콕 연말 여행", color:"#7a5af8",
@@ -499,6 +520,17 @@ var WATCHES = [
   {e:"📱", t:"CapCut 구독 해지 알림", w:"12/25 10:00 (1회)"},
   {e:"⚖️", t:"아마존 수령방법 마감 알림", w:"2027-03-18 · 06-15"},
   {e:"☀️", t:"아침 브리핑", w:"매일 06:37"}
+];
+
+var WISHLIST = [
+  {t:"부띠크 H · Her 스타일 벨트 울코트 (wc007)",
+   m:"울 100% / 블랙·화이트 / S·M — 추후 구매용으로 보관",
+   u:"https://boutiqueh7.shop.blogpay.co.kr/good/product_view?goodNum=3712110",
+   at:"2026-11-28 09:35"},
+  {t:"삭스유스(SOCKS YOUTH) 양말",
+   m:"무압박 · 이중쿠션 · 히트 극세사 · 페이크삭스 세트 — 추후 구매용으로 보관",
+   u:"https://socksyouth.kr/category/%EC%A0%9C%ED%92%88/42/",
+   at:"2026-11-28 09:35"}
 ];
 
 var ST = {
@@ -569,6 +601,7 @@ function taskCard(t){
     + '<h3>'+esc(t.t)+'</h3>'
     + (t.d ? '<p>'+esc(t.d)+'</p>' : '')
     + (t.n ? '<div class="next"><span>다음</span><div>'+esc(t.n)+'</div></div>' : '')
+    + (t.url ? '<a class="wlink" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">상품 링크 ↗</a>' : '')
     + '</article>';
 }
 function partTag(part){
@@ -745,10 +778,12 @@ function renderStatus(){
 var editingId = null;
 function seedMemos(){
   return [
-    {id:"m1", part:"study", text:"멘토 선생님께 루브릭 4건·Unit 12 자기평가 완료 여부 확인하기 (수료 서류 병목)", at:"2026-11-28 07:30"},
-    {id:"m2", part:"lounge", text:"12/1 유류할증료 발표 나오면 방콕 항공권 잔여석·수하물 먼저 확인", at:"2026-11-28 07:30"},
-    {id:"m3", part:"shop", text:"옥이마켓 결제 링크 — 할인과 재결제 안내까지 확인", at:"2026-11-28 07:30"},
-    {id:"m4", part:"walnut", text:"인스타 광고계정 인증 서류(사업자등록증·셀카) 12/3까지 제출", at:"2026-11-28 07:30"}
+    {id:"m1", part:"study", text:"멘토 선생님께 루브릭 4건·Unit 12 자기평가 완료 여부 확인하기 (수료 서류 병목)", at:"2026-11-28 09:35"},
+    {id:"m2", part:"lounge", text:"12/1 유류할증료 발표 나오면 방콕 항공권 잔여석·수하물 먼저 확인", at:"2026-11-28 09:35"},
+    {id:"m3", part:"shop", text:"옥이마켓 결제 링크 — 할인과 재결제 안내까지 확인", at:"2026-11-28 09:35"},
+    {id:"m4", part:"walnut", text:"인스타 광고계정 인증 서류(사업자등록증·셀카) 12/3까지 제출", at:"2026-11-28 09:35"},
+    {id:"m5", part:"shop", text:"위시) 부띠크 H 벨트 울코트 wc007 — 울 100% / 블랙·화이트 / S·M (추후 구매용 보관)", at:"2026-11-28 09:35"},
+    {id:"m6", part:"shop", text:"위시) 삭스유스 양말 — 무압박·이중쿠션·히트 극세사·페이크삭스 세트 (추후 구매용 보관)", at:"2026-11-28 09:35"}
   ];
 }
 function getMemos(){
@@ -788,6 +823,21 @@ function addMemo(){
   renderMemos();
   toast("메모를 저장했어요");
   renderLastBackup();
+}
+
+/* ---------- wishlist ---------- */
+function renderWish(){
+  var el = $("#wishList");
+  if(!el) return;
+  var c = $("#wishCount");
+  if(c) c.textContent = WISHLIST.length + "건 · 클릭하면 열려요";
+  el.innerHTML = WISHLIST.map(function(w){
+    return '<div class="wish"><span class="wtag">추후 구매용 보관</span>'
+      + '<b>'+esc(w.t)+'</b><p>'+esc(w.m)+'</p>'
+      + '<div class="wfoot"><small>'+esc(w.at)+' 저장</small>'
+      + '<a class="wlink" href="'+esc(w.u)+'" target="_blank" rel="noopener noreferrer">상품 링크 열기 ↗</a></div>'
+      + '</div>';
+  }).join("");
 }
 
 /* ---------- backup ---------- */
@@ -969,6 +1019,7 @@ renderSchedule();
 renderWorkshop();
 renderStatus();
 renderMemos();
+renderWish();
 renderLastBackup();
 })();
 </script>
