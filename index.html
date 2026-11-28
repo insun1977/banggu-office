@@ -601,7 +601,7 @@ function taskCard(t){
     + '<h3>'+esc(t.t)+'</h3>'
     + (t.d ? '<p>'+esc(t.d)+'</p>' : '')
     + (t.n ? '<div class="next"><span>다음</span><div>'+esc(t.n)+'</div></div>' : '')
-    + (t.url ? '<a class="wlink" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">상품 링크 ↗</a>' : '')
+    + (t.u ? '<a class="wlink" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">상품 링크 ↗</a>' : '')
     + '</article>';
 }
 function partTag(part){
