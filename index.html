@@ -191,6 +191,34 @@ select{font:inherit;font-size:16px;font-weight:700;color:#4e5968;background:#f7f
 .place .wlink{margin-top:9px}
 /* maps-end */
 
+/* finance-start */
+.tab{white-space:nowrap;font-size:12.5px;letter-spacing:-0.02em;padding:9px 1px}
+.tabs{gap:2px}
+.stat b.sm{font-size:17px;letter-spacing:-0.035em}
+.finbar{height:7px;border-radius:99px;background:#f2f4f6;overflow:hidden}
+.finbar i{display:block;height:100%;border-radius:99px}
+.fin-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f4f6f8}
+.fin-row:last-child{border:0;padding-bottom:0}
+.fin-rank{width:21px;height:21px;flex:none;border-radius:7px;background:#f2f4f6;color:#6b7684;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.fin-row.lead .fin-rank{background:#191f28;color:#fff}
+.fin-row .ft{flex:1;min-width:0}
+.fin-row .ft b{display:block;font-size:12.8px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin-row .ft small{display:block;font-size:10.8px;color:#9aa3ad;font-weight:600;margin-top:2px;line-height:1.45;word-break:break-word}
+.fin-row .fa{flex:none;text-align:right;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fin-row .fa small{display:block;font-size:10.5px;color:#9aa3ad;font-weight:700;margin-top:2px}
+.fin-badge{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap;margin-right:3px;vertical-align:1px;letter-spacing:0}
+.svc{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f4f6f8}
+.svc:last-child{border:0;padding-bottom:0}
+.svc .sv{flex:1;min-width:0}
+.svc .sv b{display:block;font-size:12.8px;font-weight:700;letter-spacing:-0.02em;line-height:1.42}
+.svc .sv small{display:block;font-size:11px;color:#9aa3ad;font-weight:600;line-height:1.5;margin-top:2px;word-break:break-word}
+.svc .sa{flex:none;text-align:right;font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc .sa small{display:block;font-size:10.5px;color:#9aa3ad;font-weight:700;margin-top:2px}
+.svc.alert{background:#fff8f8;border-radius:12px;padding:11px 10px;border-bottom:0;margin:2px -2px 0}
+.svc.alert .sa{color:#f04452}
+.svc.alert .sv small{color:#c26a70}
+/* finance-end */
+
 /* footer */
 .foot{margin:22px 4px 6px;font-size:11px;color:#adb5bd;font-weight:600;line-height:1.7;text-align:center}
 
@@ -247,6 +275,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
     <button class="tab" role="tab" aria-selected="false" data-view="status">현황</button>
     <button class="tab" role="tab" aria-selected="false" data-view="memo">메모</button>
     <button class="tab" role="tab" aria-selected="false" data-view="maps">지도</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="finance">금융</button>
   </nav>
 
   <main>
@@ -282,7 +311,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <h2 class="sec-title">급한 순서 <span>D-day 자동 계산</span></h2>
       <div id="urgentList"></div>
 
-      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-11-28 09:42 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
+      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-11-28 11:45 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
     </section>
 
     <!-- 회의실 -->
@@ -390,6 +419,76 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <button class="btn btn-ghost" id="mapMore" style="margin-top:12px">더 보기</button>
       <p class="foot">구글맵 저장 목록에서 가져온 305곳이에요. 지도 링크는 구글맵 앱·웹에서 열립니다.</p>
     </section>
+
+    <!-- finance-start -->
+    <section class="view" id="view-finance" hidden>
+      <div class="card banner">
+        <span class="ws">Finance · 2026-11</span>
+        <h2>11월 지출은 약 ₩10,663,985</h2>
+        <p>11/1~11/28 메일함(네이버·Gmail 4개 계정)에 남은 결제를 모았어요. 카드·간편결제 기준이고, 취소·환불이 확정된 건은 빼고 정리했습니다.</p>
+      </div>
+
+      <div class="stats" style="margin-top:14px">
+        <div class="stat"><b class="sm">₩6,208,872</b><span>원화 결제 (카드·간편결제)</span></div>
+        <div class="stat"><b class="sm">$3,329.93</b><span>외화 결제 · 약 ₩4,455,113</span></div>
+        <div class="stat"><b class="sm">₩10,663,985</b><span>합계 (외화 환산 포함)</span></div>
+        <div class="stat"><b class="sm">₩225,220</b><span>네이버페이 포인트 결제 (카드 청구 아님)</span></div>
+      </div>
+      <p class="meta-line">외화는 1 USD = 1,337.9원(11/27 기준가)으로 환산 · 실제 청구액은 결제일 환율·해외이용수수료로 달라질 수 있어요</p>
+
+      <h2 class="sec-title">구분별 <span>환산 합계 기준</span></h2>
+      <div class="card">
+        <div class="bar-row"><div class="bar-top"><span>학원·업무</span><em>₩5,102,100 · 47.8%</em></div><div class="finbar"><i style="width:47.8%;background:#00a05a"></i></div><div style="font-size:11px;color:#9aa3ad;font-weight:600;margin-top:6px">교구·교재·급식·행사용품</div></div>
+        <div class="bar-row"><div class="bar-top"><span>개인</span><em>₩3,499,352 · 32.8%</em></div><div class="finbar"><i style="width:32.8%;background:#556987"></i></div><div style="font-size:11px;color:#9aa3ad;font-weight:600;margin-top:6px">의류·생필품·구독 (AI 도구 포함)</div></div>
+        <div class="bar-row"><div class="bar-top"><span>가족(미국)</span><em>₩852,403 · 8.0%</em></div><div class="finbar"><i style="width:8.0%;background:#2f6fed"></i></div><div style="font-size:11px;color:#9aa3ad;font-weight:600;margin-top:6px">휴스턴 배송 의류·선물</div></div>
+        <div class="bar-row"><div class="bar-top"><span>학업</span><em>₩1,210,131 · 11.3%</em></div><div class="finbar"><i style="width:11.3%;background:#7a5af8"></i></div><div style="font-size:11px;color:#9aa3ad;font-weight:600;margin-top:6px">Moreland 수업료·성적증명서</div></div>
+        <div style="font-size:10.5px;color:#adb5bd;font-weight:600;margin-top:10px;line-height:1.5">칸 비율은 금액 비중 · 네이버페이 포인트 결제분은 위 합계에 넣지 않았어요.</div>
+      </div>
+
+      <h2 class="sec-title">지출 TOP 8 <span>건별 최대 금액</span></h2>
+      <div class="card">
+      <div class="fin-row lead"><span class="fin-rank">1</span><span class="ft"><b>Moreland University</b><small><span class="fin-badge" style="background:#f1edff;color:#7a5af8">학업</span> 수업료 (석사 과정)</small></span><span class="fa">$900.00<small>약 ₩1,204,110</small></span></div>
+      <div class="fin-row"><span class="fin-rank">2</span><span class="ft"><b>CETTIRE</b><small><span class="fin-badge" style="background:#eef2f6;color:#556987">개인</span> 코트 1벌 — 주문 진행 중</small></span><span class="fa">₩968,155</span></div>
+      <div class="fin-row"><span class="fin-rank">3</span><span class="ft"><b>Amazon</b><small><span class="fin-badge" style="background:#eaf1ff;color:#2f6fed">가족</span> 재킷 등 의류 (미국 배송)</small></span><span class="fa">$324.75<small>약 ₩434,483</small></span></div>
+      <div class="fin-row"><span class="fin-rank">4</span><span class="ft"><b>네이버페이 · 매일유업</b><small><span class="fin-badge" style="background:#e6f8ef;color:#00a05a">학원</span> 우유 24팩×8 + 주스 24팩×2 (급식)</small></span><span class="fa">₩414,800</span></div>
+      <div class="fin-row"><span class="fin-rank">5</span><span class="ft"><b>네이버페이 · 롯데웰푸드</b><small><span class="fin-badge" style="background:#e6f8ef;color:#00a05a">학원</span> 파스퇴르 우유 125ml×24, 20세트 (정기구독)</small></span><span class="fa">₩371,000</span></div>
+      <div class="fin-row"><span class="fin-rank">6</span><span class="ft"><b>29CM</b><small><span class="fin-badge" style="background:#eef2f6;color:#556987">개인</span> 다운베스트 + 패디드 자켓</small></span><span class="fa">₩338,000</span></div>
+      <div class="fin-row"><span class="fin-rank">7</span><span class="ft"><b>네이버페이 · 해뜰해남 외 2곳</b><small><span class="fin-badge" style="background:#e6f8ef;color:#00a05a">학원</span> 지네전구·수육·절임배추 (행사·김장)</small></span><span class="fa">₩322,800</span></div>
+      <div class="fin-row"><span class="fin-rank">8</span><span class="ft"><b>Aritzia</b><small><span class="fin-badge" style="background:#eef2f6;color:#556987">개인</span> The Super Puff Shorty (퍼프 재킷)</small></span><span class="fa">₩306,500</span></div>
+      </div>
+
+      <h2 class="sec-title">정기구독·자동결제 <span>6건</span></h2>
+      <div class="card">
+      <div class="svc alert"><span class="sv"><b>CapCut x Dreamina AI Pass</b><small>12/27부터 ₩37,000/월로 인상 (지금 ₩2,000 · 18.5배) — 12/26까지 유지/해지 결정</small></span><span class="sa">₩2,000→₩37,000<small>12/27 인상</small></span></div>
+      <div class="svc"><span class="sv"><b>iCloud+ 2TB</b><small>사진·백업 사용률 확인 후 200GB(₩3,300)로 내릴지 검토</small></span><span class="sa">₩11,100<small>12/23 갱신</small></span></div>
+      <div class="svc"><span class="sv"><b>컬리멤버스</b><small>컬리 주문이 거의 없으면 해지</small></span><span class="sa">₩1,900<small>12월 초</small></span></div>
+      <div class="svc"><span class="sv"><b>카카오페이손해보험 운전자보험</b><small>자동결제 유지 · 보장 내용 연 1회 점검</small></span><span class="sa">₩5,672<small>12/10</small></span></div>
+      <div class="svc"><span class="sv"><b>파스퇴르 우유 125ml×24 · 20세트</b><small>네이버페이 정기구독 — 회차 주기가 메일에 없음. 관리 화면에서 주기·해지 확인</small></span><span class="sa">₩371,000<small>다음 결제 미확인</small></span></div>
+      <div class="svc"><span class="sv"><b>Learning A-Z (학원 라이선스)</b><small>11/04 만료 · 계속 쓰면 재결제, 아니면 12/06 자료 삭제 전 백업</small></span><span class="sa">갱신 안 됨<small>11/04 만료</small></span></div>
+      </div>
+
+      <h2 class="sec-title">취소·환불·보상 <span>11월 처리분</span></h2>
+      <div class="card">
+      <div class="fin-row"><span class="ft"><b>Cettire 코트 원카드 환불</b><small>5번 품절 취소 끝에 11/26 원카드 환불 승낙 · 최대 10영업일</small></span><span class="fa">약 ₩3,100,805<br><span class="fin-badge" style="background:#f2f4f6;color:#e07b00;margin-top:4px">12월 초 입금 확인</span></span></div>
+      <div class="fin-row"><span class="ft"><b>Airbnb 방콕 숙소 3건</b><small>10/24 결제분 전액 취소 · 11/01 환불</small></span><span class="fa">₩3,082,942<br><span class="fin-badge" style="background:#f2f4f6;color:#00a05a;margin-top:4px">환불완료</span></span></div>
+      <div class="fin-row"><span class="ft"><b>롯데ON 숏패딩</b><small>11/25 주문 취소 · 같은 날 환불</small></span><span class="fa">₩345,140<br><span class="fin-badge" style="background:#f2f4f6;color:#00a05a;margin-top:4px">환불완료</span></span></div>
+      <div class="fin-row"><span class="ft"><b>네이버페이 반품 (10월 주문)</b><small>11/02 반품완료 통지 · 카드 환불 3~5영업일</small></span><span class="fa">₩144,900<br><span class="fin-badge" style="background:#f2f4f6;color:#2f6fed;margin-top:4px">카드 취소내역 확인</span></span></div>
+      <div class="fin-row"><span class="ft"><b>네이버페이 11/25 부분취소</b><small>수육·절임배추 취소 · 쿠폰이 섞여 환불액이 메일에 없음</small></span><span class="fa">금액 미명시<br><span class="fin-badge" style="background:#f2f4f6;color:#2f6fed;margin-top:4px">카드 취소내역 확인</span></span></div>
+      <div class="fin-row"><span class="ft"><b>Amazon 부분취소·반품</b><small>취소분은 청구 전에 빠지고, 반품 1건은 카드로 환불</small></span><span class="fa">여러 건<br><span class="fin-badge" style="background:#f2f4f6;color:#00a05a;margin-top:4px">처리됨</span></span></div>
+      <div class="fin-row"><span class="ft"><b>Amazon UGG 재킷 취소</b><small>11/28 취소 · 청구 없음 · 지연 보상으로 기프트카드 받음</small></span><span class="fa">$167.95<br><span class="fin-badge" style="background:#f2f4f6;color:#00a05a;margin-top:4px">보상 완료</span></span></div>
+      </div>
+
+      <h2 class="sec-title">확인 완료 <span>11/28</span></h2>
+      <div class="card">
+        <div class="fin-row">
+          <span class="ft"><b>한일 전기히터 HCH-2000AI 1+1</b><small>구매확정 연장까지 갔지만 11/28 확인 결과 잘 쓰고 계세요 — 마감 경고는 내렸어요</small><small>1+1로 구매 · 11/16 결제</small></span>
+          <span class="fa">₩295,740<br><span class="fin-badge" style="background:#e6f8ef;color:#00a05a;margin-top:4px">정상 사용 중</span></span>
+        </div>
+      </div>
+
+      <p class="foot">데이터 기준 2026-11-28 11:45 KST · 금액과 상호는 공개해도 되는 범위로 일반화했어요<br>메일에 남은 결제만 담았어요 — 앱 인앱·배달앱·교통카드·현금·계좌 자동납부는 빠졌고, 알리익스프레스 11월 주문 20여 건은 금액이 메일에 없어 제외했어요. KB국민카드·LG유플러스 청구서 금액은 확인하지 못했습니다.</p>
+    </section>
+    <!-- finance-end -->
   </main>
 </div>
 
@@ -410,8 +509,8 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
 (function(){
 "use strict";
 
-/* ---------- 데이터 (공개용 · 2026-11-28 09:42 KST 기준, 개인 정보 일반화) ---------- */
-var BASE_TIME = "2026-11-28 09:42 KST";
+/* ---------- 데이터 (공개용 · 2026-11-28 11:45 KST 기준, 개인 정보 일반화) ---------- */
+var BASE_TIME = "2026-11-28 11:45 KST";
 
 var PARTS = [
   {id:"hq", name:"지휘실", tag:"방구 본부 · 총괄", color:"#1b2430",
