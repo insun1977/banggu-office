@@ -219,6 +219,39 @@ select{font:inherit;font-size:16px;font-weight:700;color:#4e5968;background:#f7f
 .svc.alert .sv small{color:#c26a70}
 /* finance-end */
 
+/* hospital-start */
+.tab{white-space:nowrap;font-size:12px;letter-spacing:-0.025em;padding:9px 0}
+.tabs{gap:2px}
+.hos-today{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #f4f6f8;margin-bottom:2px}
+.hos-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.hos-status i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
+.hos-status.open{background:#e6f8ef;color:#00a05a}
+.hos-status.soon{background:#fff5e6;color:#e07b00}
+.hos-status.off{background:#f2f3f5;color:#6b7684}
+.hos-today small{font-size:11.5px;color:#9aa3ad;font-weight:700;letter-spacing:-0.01em}
+.hos-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f4f6f8;font-size:12.5px;line-height:1.5}
+.hos-row:last-child{border:0;padding-bottom:0}
+.hos-row .hk{flex:none;width:38px;color:#8b95a1;font-weight:700;padding-top:1px}
+.hos-row .hv{flex:1;min-width:0;color:#191f28;font-weight:600;word-break:break-word}
+.hos-row .hv b{font-weight:800;font-variant-numeric:tabular-nums}
+.hos-row .hv small{display:block;font-size:11px;color:#9aa3ad;font-weight:600;margin-top:2px}
+.hos-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.hos-links .wlink{padding:8px 11px;font-size:11.5px}
+.hos-links .wlink.tel{background:#e6f8ef;color:#00a05a}
+.treat{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid #f4f6f8}
+.treat:last-child{border:0;padding-bottom:0}
+.treat .tk{flex:none;width:60px;font-size:11.5px;font-weight:800;color:#4e5968;padding-top:1px;line-height:1.45}
+.treat .tv{flex:1;min-width:0;font-size:12.5px;color:#191f28;font-weight:600;line-height:1.62;word-break:keep-all}
+.rev{font-size:12.5px;line-height:1.66;color:#4e5968;font-weight:600;word-break:keep-all}
+.rev+.rev{margin-top:10px}
+.rev b{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-right:5px;vertical-align:1px}
+.rev.good b{background:#e6f8ef;color:#00a05a}
+.rev.warn b{background:#fff5e6;color:#e07b00}
+.srcline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:11px}
+.src{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f4f6f8;color:#6b7684}
+.srcline em{font-style:normal;font-size:11px;color:#9aa3ad;font-weight:600;letter-spacing:0}
+/* hospital-end */
+
 /* footer */
 .foot{margin:22px 4px 6px;font-size:11px;color:#adb5bd;font-weight:600;line-height:1.7;text-align:center}
 
@@ -276,6 +309,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
     <button class="tab" role="tab" aria-selected="false" data-view="memo">메모</button>
     <button class="tab" role="tab" aria-selected="false" data-view="maps">지도</button>
     <button class="tab" role="tab" aria-selected="false" data-view="finance">금융</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="hospital">병원</button>
   </nav>
 
   <main>
@@ -489,6 +523,64 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <p class="foot">데이터 기준 2026-11-28 11:45 KST · 금액과 상호는 공개해도 되는 범위로 일반화했어요<br>메일에 남은 결제만 담았어요 — 앱 인앱·배달앱·교통카드·현금·계좌 자동납부는 빠졌고, 알리익스프레스 11월 주문 20여 건은 금액이 메일에 없어 제외했어요. KB국민카드·LG유플러스 청구서 금액은 확인하지 못했습니다.</p>
     </section>
     <!-- finance-end -->
+    <!-- hospital-start -->
+    <section class="view" id="view-hospital" hidden>
+      <div class="card banner">
+        <span class="ws">🏥 Hospital</span>
+        <h2>디어미의원 홍대점</h2>
+        <p>홍대 피부과 — 홍대입구역 1번 출구에서 41m, 평일 밤 9시까지·주말까지 연중무휴로 열어요.</p>
+      </div>
+
+      <h2 class="sec-title">오늘 진료 <span>연중무휴</span></h2>
+      <div class="card">
+        <div class="hos-today">
+          <span class="hos-status off" id="hosStatus"><i></i>진료시간 확인 중</span>
+          <small id="hosToday">평일 10:00~21:00 · 토·일 10:00~17:00</small>
+        </div>
+        <div class="hos-row"><span class="hk">평일</span><span class="hv"><b>10:00 ~ 21:00</b><small>월~금 진료</small></span></div>
+        <div class="hos-row"><span class="hk">주말</span><span class="hv"><b>10:00 ~ 17:00</b><small>토·일 모두 진료 · 공휴일도 10:00~17:00</small></span></div>
+        <div class="hos-row"><span class="hk">예약</span><span class="hv">네이버 예약 <small>공식 홈페이지에서 시술을 고른 뒤 네이버 예약으로 신청해요</small></span></div>
+      </div>
+
+      <h2 class="sec-title">위치·연락</h2>
+      <div class="card">
+        <div class="hos-row"><span class="hk">주소</span><span class="hv">서울 마포구 양화로 151, 3~4층<small>홍대입구역 1번 출구 도보 41m · 동교동</small></span></div>
+        <div class="hos-row"><span class="hk">전화</span><span class="hv"><b>02-332-7025</b></span></div>
+        <div class="hos-row"><span class="hk">주차</span><span class="hv">건물 내 1시간 무료<small>1시간 이후 10분당 1,000원</small></span></div>
+        <div class="hos-links">
+          <a class="wlink tel" href="tel:023327025">📞 전화</a>
+          <a class="wlink" href="https://dearmeclinic.co.kr/" target="_blank" rel="noopener">공식 홈페이지</a>
+          <a class="wlink" href="https://dearmeclinic.co.kr/reservation" target="_blank" rel="noopener">네이버 예약</a>
+          <a class="wlink" href="http://place.map.kakao.com/659411880" target="_blank" rel="noopener">카카오맵</a>
+          <a class="wlink" href="https://maps.google.com/?cid=11743269569317702495" target="_blank" rel="noopener">구글맵</a>
+        </div>
+      </div>
+
+      <h2 class="sec-title">주요 시술 <span>공식 홈페이지 기준</span></h2>
+      <div class="card">
+        <div class="treat"><span class="tk">리프팅</span><span class="tv">울쎄라 · 써마지 · 덴서티 · 올리지오 · 온다 · 슈링크 · 인모드 · 실리프팅</span></div>
+        <div class="treat"><span class="tk">주사</span><span class="tv">보톡스 · 필러 · 윤곽주사</span></div>
+        <div class="treat"><span class="tk">스킨부스터</span><span class="tv">리쥬란 · 쥬베룩 · 레디어스 · 리투오(Re2O) · 엑소좀</span></div>
+        <div class="treat"><span class="tk">레이저</span><span class="tv">피코토닝 · 포텐자 · 제네시스</span></div>
+        <p class="hos-note" style="font-size:10.5px;color:#9aa3ad;font-weight:600;line-height:1.55;margin:11px 0 0">2026년 7월 개원한 지점이에요. 시술·가격은 홈페이지의 시술·가격 페이지에서 확인할 수 있어요.</p>
+      </div>
+
+      <h2 class="sec-title">후기 요약 <span>네이버 228 · 카카오 12건 등</span></h2>
+      <div class="card">
+        <div class="rev good"><b>좋은 평</b>원장님 설명이 디테일하고 친절해 믿음이 간다는 평이 많아요 — 포텐자·입술필러·보톡스·레이저 리프팅 모두 비슷한 반응이에요.</div>
+        <div class="rev good"><b>좋은 평</b>점심시간과 평일 밤 9시, 주말까지 진료해서 방문하기 편하다는 의견이 있어요. 시설이 깔끔하고 비용이 합리적이었다는 평도 함께 나와요.</div>
+        <div class="rev warn"><b>참고</b>시간대에 따라 대기가 길 수 있어 예약 후에도 여유를 두는 게 좋아요.</div>
+        <div class="rev warn"><b>참고</b>일부 시술 후 관리 안내가 아쉬웠다는 의견이 있어요 — 시술 전 주의사항과 경과 일정, 담당 의료진을 미리 확인해 두세요.</div>
+        <div class="srcline">
+          <span class="src">네이버 228</span><span class="src">카카오 12</span><span class="src">구글</span>
+          <em>2026-10~11 공개 후기</em>
+        </div>
+        <p class="hos-note" style="font-size:10.5px;color:#9aa3ad;font-weight:600;line-height:1.55;margin:10px 0 0">스레드(Threads)는 비로그인 검색이 막혀 웹에서 확인하지 못했어요. 네이버·카카오·구글 공개 후기만 정리했습니다.</p>
+      </div>
+
+      <p class="foot">병원 정보는 공식 홈페이지(dearmeclinic.co.kr) 기준 · 2026-11-30 확인<br>진료시간·주차는 바뀔 수 있으니 방문 전에 전화로 한 번 더 확인해 주세요.</p>
+    </section>
+    <!-- hospital-end -->
   </main>
 </div>
 
@@ -1127,6 +1219,30 @@ function go(view){
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
+
+/* hospital-js-start */
+function renderHos(){
+  var st = $("#hosStatus"), td = $("#hosToday");
+  if(!st) return;
+  var d = new Date();
+  var day = d.getDay(), weekend = (day === 0 || day === 6);
+  var OH = 10, CH = weekend ? 17 : 21;
+  var h = d.getHours() + d.getMinutes()/60;
+  var names = ["일","월","화","수","목","금","토"];
+  var cls, txt;
+  if(h < OH){ cls = "soon"; txt = "진료 전 · " + OH + ":00 오픈"; }
+  else if(h < CH){ cls = "open"; txt = "지금 진료 중 · " + CH + ":00까지"; }
+  else { cls = "off"; txt = "오늘 진료 종료"; }
+  st.className = "hos-status " + cls;
+  st.innerHTML = "<i></i>" + txt;
+  if(td) td.textContent = names[day] + "요일 " + OH + ":00~" + CH + ":00 · 연중무휴";
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest('[data-view="hospital"]') : null;
+  if(t) renderHos();
+});
+/* hospital-js-end */
+
 function openPart(id){
   var p = PART_MAP[id];
   if(!p) return;
@@ -1636,6 +1752,7 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeShee
 
 /* ---------- init ---------- */
 applyMotion();
+renderHos();
 renderUrgent();
 renderSchedule();
 renderWorkshop();
