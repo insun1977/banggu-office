@@ -288,6 +288,31 @@ select{font:inherit;font-size:16px;font-weight:700;color:#4e5968;background:#f7f
 .ig-post .go{flex:none;font-size:11px;font-weight:800;color:#2b6fd6}
 /* insta-end */
 
+/* task detail */
+.task.tappable{cursor:pointer;transition:background .16s,transform .16s}
+.task.tappable:active{background:#fafbfc;transform:scale(.996)}
+.task .tap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:9px;border-top:1px dashed #eceff2;font-size:11px;font-weight:800;color:#2f6fed}
+.task .tap-l i{font-style:normal;font-size:9px;color:#93aad3;margin-left:1px}
+.task .tap-t{color:#9aa3ad;font-weight:700;font-variant-numeric:tabular-nums}
+.dtl .dtl-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dtl .dtl-part{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#8b95a1}
+.dtl .dtl-part i{width:5px;height:5px;border-radius:50%}
+.dtl .dtl-due{margin-left:auto;font-size:11.5px;font-weight:800;color:#8b95a1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtl .dtl-t{margin:9px 0 0;font-size:16px;font-weight:800;letter-spacing:-0.03em;line-height:1.42}
+.dtl .dtl-d{margin:8px 0 0;font-size:12.5px;color:#6b7684;line-height:1.68;word-break:keep-all}
+.dtl .dtl-meta{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin-top:12px;padding-top:11px;border-top:1px solid #f4f6f8;font-size:11.5px;color:#9aa3ad;font-weight:700}
+.dtl .dtl-meta b{color:#4e5968;font-weight:800;font-variant-numeric:tabular-nums}
+.dtl-h{display:flex;align-items:baseline;gap:6px;margin:18px 4px 9px;font-size:13px;font-weight:800;letter-spacing:-0.02em}
+.dtl-h span{font-size:11px;color:#9aa3ad;font-weight:700}
+.card.tlx{padding:15px 16px}
+.lg{display:flex;gap:10px}
+.lg+.lg{margin-top:13px}
+.lg i{width:8px;height:8px;border-radius:50%;background:#3182f6;flex:none;margin-top:4px;box-shadow:0 0 0 3px #eaf1ff}
+.lg b{display:block;font-size:11.5px;font-weight:800;color:#2f6fed;font-variant-numeric:tabular-nums}
+.lg p{margin:3px 0 0;font-size:12.5px;color:#4e5968;line-height:1.62;word-break:keep-all}
+.dtl-next{display:flex;gap:8px;font-size:12.5px;font-weight:700;color:#2b6fd6;background:#f4f8ff;border-color:#e3edfd;line-height:1.55}
+.dtl-next span{color:#93aad3;font-weight:800;flex:none}
+
 /* footer */
 .foot{margin:22px 4px 6px;font-size:11px;color:#adb5bd;font-weight:600;line-height:1.7;text-align:center}
 
@@ -355,7 +380,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <div class="card banner">
         <span class="ws">Workspace</span>
         <h2>네 파트가 오늘도 대기 중이에요</h2>
-        <p>공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
+        <p>공간 배지를 탭하면 파트 업무가 열려요. 업무 카드를 한 번 더 누르면 최근 진행 내역과 다음 할 일까지 보여요.</p>
       </div>
 
       <div class="chips">
@@ -377,12 +402,12 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
           <button class="pill" style="left:77%;top:52%" data-part="lounge"><i></i>라운지</button>
         </div>
       </div>
-      <p class="office-hint">공간 배지를 탭하면 그 파트의 업무가 열려요</p>
+      <p class="office-hint">공간 배지를 탭하면 그 파트 업무가, 업무 카드를 누르면 진행 내역이 열려요</p>
 
       <h2 class="sec-title">급한 순서 <span>D-day 자동 계산</span></h2>
       <div id="urgentList"></div>
 
-      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-11-28 11:45 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
+      <p class="foot">공개용 데모입니다 · 이름·계정·번호·금액 같은 개인 정보는 지우거나 일반화해 담았어요.<br>데이터 기준 2026-12-01 13:35 KST · D-day는 오늘 날짜로 다시 계산돼요.</p>
     </section>
 
     <!-- 회의실 -->
@@ -405,7 +430,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
       <div class="card banner">
         <span class="ws">Desk</span>
         <h2>파트별 업무를 모두 펼쳐 봐요</h2>
-        <p>담당 파트를 골라서 볼 수 있고, 카드마다 다음에 할 일이 적혀 있어요.</p>
+        <p>담당 파트를 골라서 볼 수 있고, 카드마다 다음에 할 일이 적혀 있어요. 카드를 누르면 진행 내역이 열립니다.</p>
       </div>
 
       <div class="chips" id="filterChips"></div>
@@ -557,7 +582,7 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
         </div>
       </div>
 
-      <p class="foot">데이터 기준 2026-11-28 11:45 KST · 금액과 상호는 공개해도 되는 범위로 일반화했어요<br>메일에 남은 결제만 담았어요 — 앱 인앱·배달앱·교통카드·현금·계좌 자동납부는 빠졌고, 알리익스프레스 11월 주문 20여 건은 금액이 메일에 없어 제외했어요. KB국민카드·LG유플러스 청구서 금액은 확인하지 못했습니다.</p>
+      <p class="foot">데이터 기준 2026-12-01 13:35 KST · 금액과 상호는 공개해도 되는 범위로 일반화했어요<br>메일에 남은 결제만 담았어요 — 앱 인앱·배달앱·교통카드·현금·계좌 자동납부는 빠졌고, 알리익스프레스 11월 주문 20여 건은 금액이 메일에 없어 제외했어요. KB국민카드·LG유플러스 청구서 금액은 확인하지 못했습니다.</p>
     </section>
     <!-- finance-end -->
     <!-- hospital-start -->
@@ -749,149 +774,248 @@ body.motion .live i,body.motion .pill i{animation:pulse 2s ease-in-out infinite}
 (function(){
 "use strict";
 
-/* ---------- 데이터 (공개용 · 2026-11-28 11:45 KST 기준, 개인 정보 일반화) ---------- */
-var BASE_TIME = "2026-11-28 11:45 KST";
+/* ---------- 데이터 (공개용 · 2026-12-01 13:35 KST 기준) ---------- */
+var BASE_TIME = "2026-12-01 13:35 KST";
 
 var PARTS = [
   {id:"hq", name:"지휘실", tag:"방구 본부 · 총괄", color:"#1b2430",
    desc:"네 파트를 잇고, 막힌 곳을 뚫는 자리예요.",
    tasks:[
-     {t:"비서실 대시보드 v1 가동", s:"done",
-      d:"오피스 · 회의실 · 작업실 · 현황 · 메모 5개 탭과 JSON 백업 버튼까지 만들었어요. 지금 보시는 화면입니다.",
-      n:"사파리 공유 → 홈 화면에 추가하면 앱처럼 열려요"},
-     {t:"대학 계정 보안 점검", s:"check",
-      d:"평소 쓰지 않는 기기에서 계정 로그인 알림이 1건 왔어요. 주로 쓰는 기기는 Mac과 iPhone입니다.",
-      n:"비밀번호를 바꾸고 2단계 인증 상태 확인"},
-     {t:"자동 감시 운영", s:"done",
-      d:"정기 자동 감시 6건과 예약 확인 3건이 돌고 있어요. 답장이 오면 그때 바로 알려 줍니다.",
-      n:"현황 탭에서 감시 목록 보기"}
+     {t:"비서실 대시보드 v2 · 진행 내역 보기", s:"done", updated:"12/01 13:35",
+      d:"업무 카드를 누르면 지금 어디까지 됐는지, 언제 확인했는지, 다음에 뭘 할지가 한 화면에 열립니다. 지금 보시는 화면이에요.",
+      n:"홈 화면 아이콘은 그대로 — 새로고침하면 바로 반영돼요",
+      logs:[
+        {at:"12/01 13:35", text:"업무 카드 클릭 → 최근 진행 내역·확인 시각·다음 할 일 보기 추가"},
+        {at:"12/01 13:35", text:"업무·일정·자동 감시 데이터를 12/01 13:35 기준으로 갱신"},
+        {at:"11/30 08:23", text:"병원 탭 추가 · 8개 탭 가동"}
+      ]},
+     {t:"계정 보안 확인 대기", s:"check", updated:"12/01 06:37",
+      d:"11/30에 ‘기기 찾기 해제’ 알림과 인스타그램 보안코드 메일이 왔어요. 직접 하신 게 아니면 계정 점검이 필요합니다.",
+      n:"본인이 한 일인지 확인 — 아니면 비밀번호 변경과 기기 목록 점검",
+      logs:[
+        {at:"12/01 06:37", text:"아침 브리핑에서 두 건을 먼저 확인하도록 안내"},
+        {at:"11/30 20:12", text:"기기 찾기 해제 알림 메일 수신"},
+        {at:"11/30 11:58", text:"인스타그램 보안코드 메일 수신"}
+      ]},
+     {t:"자동 감시 운영", s:"done", updated:"12/01 13:35",
+      d:"셋톡 5분 · 옥이마켓 2시간 · 뉴발란스·ETS·DC OSSE·아마존 합의금 4시간 · 24S 12시간 · 방콕 매일 10시, 그리고 예약 6건이 돌고 있어요.",
+      n:"현황 탭에서 감시 목록 보기",
+      logs:[
+        {at:"12/01 13:35", text:"감시 13건 가동 확인"},
+        {at:"11/30 21:10", text:"뉴발란스 배송 메일 4시간 감시 + 12/03 09:00 1차 도착 확인 등록"},
+        {at:"11/29 22:50", text:"셋톡 방 5분 확인 등록"}
+      ]}
    ]},
 
   {id:"walnut", name:"월넛어학원", tag:"학원 운영 · 채용 · 인증", color:"#00a05a",
    desc:"학원에서 날짜가 걸린 일과 채용 결정이 모여 있어요.",
    tasks:[
-     {t:"Learning A-Z 자료 백업", s:"urgent", due:"2026-12-06",
-      d:"구독 계정이 만료됐고 안내 메일 3통이 아직 미열람이에요. 만료 뒤 45일 무활동이면 계정 자료가 삭제될 예정입니다.",
-      n:"아이숲·유치부 수업 자료부터 내려받기"},
-     {t:"잡코리아 비즈머니 소멸", s:"soon", due:"2026-12-17",
+     {t:"한국인 담임·데스크 채용", s:"check", updated:"12/01 06:37",
+      d:"11/29 사람인 2건 · 11/30 잡코리아 2건 · 12/01 사람인 1건이 새로 접수됐어요. 잡코리아 지원자 2명은 열람했고, 사람인 지원자는 로그인이 막혀 상세 확인이 멈춰 있습니다.",
+      n:"면접 볼 지원자부터 정해 연락 — 사람인 아이디 확인이 먼저예요",
+      logs:[
+        {at:"12/01 06:37", text:"사람인 유치부 담임 지원 1건(신입) 신규 접수"},
+        {at:"11/30 21:44", text:"잡코리아 지원자 2명 지원서 열람"},
+        {at:"11/29", text:"사람인 2건 접수 — 로그인 막혀 상세 확인 보류"}
+      ]},
+     {t:"2027년 3월 원어민 강사", s:"check", updated:"12/01 06:37",
+      d:"에이전시가 원어민 후보 4명을 추천했어요. 한 곳은 면접 일정과 링크 회신을 요청했고, 예산(월 300만 원)을 넘는 후보는 뺐습니다.",
+      n:"면접 일정 회신 요청에 답하기",
+      logs:[
+        {at:"12/01 06:37", text:"원어민 추천 4건 도착 — 1건은 면접 일정·링크 회신 요청"},
+        {at:"11/27", text:"예산 안 후보 2명 추천 · 예산 초과 후보는 제외"}
+      ]},
+     {t:"사람인 기업회원 로그인", s:"hold", updated:"11/29 10:00",
+      d:"아이디 찾기가 불일치해 로그인이 막혀 있어요. 사람인 지원자 상세 확인이 여기서 멈춰 있습니다.",
+      n:"사람인 고객센터로 아이디 확인",
+      logs:[
+        {at:"11/29 10:00", text:"아이디 찾기 불일치 — 고객센터 문의 필요"},
+        {at:"11/28", text:"로그인 2회 실패 후 아이디 찾기로 전환"}
+      ]},
+     {t:"Learning A-Z 자료 백업", s:"urgent", due:"2026-12-06", updated:"12/01 13:35",
+      d:"구독 계정이 만료됐고 안내 메일 3통이 아직 미열람이에요. 12/04 10:00에 자동으로 다시 확인하고, 만료 45일 무활동이면 계정 자료가 삭제됩니다.",
+      n:"아이숲·유치부 수업 자료부터 내려받기",
+      logs:[
+        {at:"12/01 13:35", text:"12/04 10:00 자동 확인 예약 확인 — 아직 자료 내려받기 전"},
+        {at:"11/30", text:"계정 만료 · 안내 메일 3통 미열람 확인"}
+      ]},
+     {t:"잡코리아 비즈머니 소멸", s:"soon", due:"2026-12-17", updated:"12/01 13:35",
       d:"무료 비즈머니가 12/17 23:59에 소멸해요. 어느 공고에 쓸지는 아직 미정입니다.",
-      n:"담임·데스크 공고 상단 노출에 배분"},
-     {t:"담임 지원자 6명 검토", s:"check",
-      d:"지난 이틀 사이 담임·데스크 공고에 6명이 접수됐어요. 상세 조회와 면접 연락 여부를 정하는 중입니다.",
-      n:"면접 연락할 지원자 확정"},
-     {t:"2027년 3월 원어민 강사", s:"check",
-      d:"에이전시가 예산 범위 안의 원어민 강사 후보를 추천하며 인터뷰 신청 여부를 물어왔어요.",
-      n:"원어민 강사 후보 인터뷰 수락 회신"},
-     {t:"사람인 기업회원 로그인", s:"hold",
-      d:"기업회원 로그인이 막혀 지원자 상세 확인이 여기서 멈춰 있어요.",
-      n:"사람인 고객센터로 아이디 확인"},
-     {t:"르네상스러닝 갱신 확인", s:"check",
-      d:"AR·SR·myON 라이선스 만료 예정이었는데 갱신 입금·서명 확인 메일이 없어 실제 갱신 여부가 불명확해요.",
-      n:"르네상스 담당자에게 라이선스 상태 확인"},
-     {t:"인스타그램 광고계정 인증", s:"done",
+      n:"담임·데스크 공고 상단 노출에 배분",
+      logs:[{at:"12/01 13:35", text:"소멸까지 16일 — 공고 배분은 아직 미정"}]},
+     {t:"르네상스러닝 갱신 확인", s:"check", updated:"11/30",
+      d:"AR·SR·myON 라이선스가 10/31 만료 예정이었는데 갱신 입금·서명 확인 메일이 없어 실제 갱신 여부가 불명확해요.",
+      n:"르네상스 담당자에게 라이선스 상태 확인",
+      logs:[{at:"11/30", text:"갱신 확인 메일 없음 — 담당자 문의 필요"}]},
+     {t:"인스타그램 광고계정 인증", s:"done", updated:"11/29 13:46",
       d:"11/29 확인 — 사업자 인증(사업자등록증·셀카)을 이미 마쳤다고 알려 주셨어요. 12/3 마감 알림은 내렸습니다.",
-      n:"정리 완료 · 추가로 할 일 없음"},
+      n:"정리 완료 · 추가로 할 일 없음",
+      logs:[{at:"11/29 13:46", text:"광고계정 사업자 인증 완료 확인 · 12/03 마감 알림 해제"}]}
    ]},
 
   {id:"study", name:"학업·자격", tag:"모어랜드 · 프랙시스 · 사이버외대", color:"#3182f6",
    desc:"수료와 시험, 두 갈래가 동시에 움직이고 있어요.",
    tasks:[
-     {t:"모어랜드 수료 · Verify 잠금", s:"wait",
-      d:"멘토 선생님의 루브릭 평가 4건과 Unit 12 자기평가가 들어와야 My Practice의 Verify 버튼이 열려요. 다시 낸 과제 3건 채점도 남아 있습니다.",
-      n:"멘토 선생님께 ‘루브릭 4건·Unit 12 자기평가 완료 여부’ 확인 한 줄"},
-     {t:"M.Ed. 학위·졸업장 시기 문의", s:"check",
+     {t:"모어랜드 수료 · Verify 잠금", s:"wait", updated:"12/01 00:57",
+      d:"멘토 선생님의 루브릭 평가 4건과 Unit 12 자기평가가 들어와야 My Practice의 Verify 버튼이 열려요. 12/01 00:57 성적증명서는 ‘Pending grades’로 보류됐고, 다시 낸 Module 7·8 과제 3건 채점도 남아 있습니다.",
+      n:"멘토 선생님께 ‘루브릭 4건·Unit 12 자기평가 완료 여부’ 확인 한 줄",
+      logs:[
+        {at:"12/01 00:57", text:"성적증명서 발급 보류(Pending grades) 메일 — 스팸함에서 발견"},
+        {at:"11/27 16:35", text:"Module 7·8 과제 3건 재제출"},
+        {at:"11/27", text:"실습 종료 — 수료 요건 중 실습 충족"}
+      ]},
+     {t:"M.Ed. 학위·졸업장 시기 문의", s:"check", updated:"11/27",
       d:"어드바이저 답변으로 인증 모듈에 석사 학점이 포함돼 있어 프로그램 전체를 마쳐야 학위가 나온다는 것을 확인했어요. 실습이 끝나 지금이 후속 문의 시점입니다.",
-      n:"어드바이저에게 실습 종료 보고와 학위·졸업장 일정 문의"},
-     {t:"Praxis 5625 한국 응시", s:"wait",
+      n:"어드바이저에게 실습 종료 보고와 학위·졸업장 일정 문의",
+      logs:[
+        {at:"11/27", text:"실습 종료 — 학위·졸업장 일정 문의 시점 도달"},
+        {at:"10/26", text:"어드바이저 답변: 인증 모듈에 석사 학점 포함"}
+      ]},
+     {t:"Praxis 5625 한국 응시", s:"wait", updated:"12/01 13:35",
       d:"PLT는 한국 시험장이 없고 At Home도 미국 거주자 전용이에요. ETS에 5625(Early Childhood) 우선, 미개설 시 5622~5624를 대안으로 회신해 두었습니다.",
-      n:"ETS 답장 확인 (4시간마다 자동 감시)"},
-     {t:"Praxis 5362 (ESOL) 시험", s:"soon", due:"2027-02-11",
+      n:"ETS 답장 확인 (4시간마다 자동 감시)",
+      logs:[
+        {at:"12/01 13:35", text:"ETS 답장 없음 — 다음 확인 대기"},
+        {at:"11/27", text:"5625 우선·5622~5624 대안으로 ETS 회신"}
+      ]},
+     {t:"Praxis 5362 (ESOL) 시험", s:"soon", due:"2027-02-11", updated:"11/27",
       d:"2027-02-11 09:00~11:30, 서울 시험장. 무료 성적 수신처로 Moreland와 DC OSSE를 지정해 뒀어요. 합격 기준은 155입니다.",
-      n:"프랙티스 테스트로 155 이상 맞춰 두기"},
-     {t:"사이버외대 기말 9과목", s:"urgent", due:"2026-12-07",
-      d:"12/07~12/18 기말고사, 12/16은 두 과목이 21:05·23:00으로 연속이에요. 12/06 23:59에는 과제 PDF 마감(PC·본인인증 필요).",
-      n:"12/06 과제 PDF를 먼저 제출"},
-     {t:"DC OSSE 자격 서류", s:"wait",
+      n:"프랙티스 테스트로 155 이상 맞춰 두기",
+      logs:[{at:"11/27", text:"시험 접수 완료 · 성적 수신처 지정 확인"}]},
+     {t:"사이버외대 기말 9과목", s:"urgent", due:"2026-12-07", updated:"12/01 13:35",
+      d:"12/07~12/18 기말고사 9과목, 12/16은 21:05·23:00 두 과목이 연속이에요. 12/06 23:59에는 과제 PDF 마감(PC·본인인증 필요).",
+      n:"12/06 과제 PDF를 먼저 제출",
+      logs:[
+        {at:"12/01 13:35", text:"기말 시작까지 6일 · 과제 마감까지 5일"},
+        {at:"11/30", text:"기말 시간표 확인 — 12/16 연속 2과목"}
+      ]},
+     {t:"DC OSSE 자격 서류", s:"wait", updated:"12/01 13:35",
       d:"Educator Credentialing Exams 자료로 5362 또는 PLT 1종이 필요함을 확인했어요. OSSE에는 48시간 자동응답만 왔고 4시간마다 답장을 확인 중입니다.",
-      n:"DC 자격 신청 순서를 한 장으로 정리해 두기"}
+      n:"DC 자격 신청 순서를 한 장으로 정리해 두기",
+      logs:[
+        {at:"12/01 13:35", text:"OSSE 답장 없음 — 감시 계속"},
+        {at:"11/27", text:"48시간 자동응답만 수신"}
+      ]}
    ]},
 
   {id:"shop", name:"쇼핑·환불", tag:"환불 · 주문 · 합의금", color:"#e07b00",
    desc:"돈이 걸린 것만 모았어요. 대기와 마감이 섞여 있습니다.",
    tasks:[
-     {t:"옥이마켓 마담 코트 카멜 IT44", s:"urgent",
-      d:"재고 1장 남은 특가 상품이에요. 판매자가 결제 링크를 보내고 할인과 재결제 안내를 남겼습니다. 2시간마다 댓글을 확인 중이에요.",
-      n:"결제 링크를 확인하고 결제 진행 여부 결정"},
-     {t:"Cettire 코트 카드 환불", s:"wait",
-      d:"같은 코트가 5번 품절 취소돼 스토어 크레딧 대신 원래 카드로 환불을 요청했어요. 독촉 메일까지 보냈고 답장을 기다리는 중입니다.",
-      n:"Cettire 답장 확인 (4시간마다 자동 감시)"},
-     {t:"Sudio V3 유선이어폰", s:"wait",
-      d:"데님 블루 4개를 주문했어요. 아직 발송 전이라 11/30 14:00에 자동으로 다시 확인합니다.",
-      n:"11/30 14:00 확인 결과 보기"},
-     {t:"아마존 UGG 재킷 취소·보상 완료", s:"done",
-      d:"발송되지 않던 주문을 11/28 06:37에 취소하고, 보상으로 기프트카드를 받아 정리했어요.",
-      n:"정리 완료 · 추가로 할 일 없음"},
-     {t:"아마존 반품 합의금", s:"wait",
-      d:"자동 지급 대상(Subclass A)이에요. 미국 번호가 없어 전자수령이 막혀 종이수표만 가능해 보류했고, 관리인 답장을 4시간마다 봅니다. Subclass B(12/01 마감)는 청구하지 않기로 했어요.",
-      n:"관리인 답장이 오면 수령 방법 결정"},
-     {t:"애플 스마트폰 AI 합의금", s:"urgent", due:"2026-12-21",
-      d:"기기당 소액 청구, 마감 12/21. 관리인은 ‘미국 거주자만’이라고 답했지만 미국 주소로 진행하기로 했어요. 청구 포털은 폰에서 직접 열어야 합니다.",
-      n:"아이폰 사파리에서 청구 포털 열어 청구"},
-     {t:"24S 탈퇴 답장", s:"wait",
+     {t:"옥이마켓 마담 코트 카멜 IT44", s:"urgent", updated:"12/01 12:31",
+      d:"판매자가 결제 링크와 12/1 기존 결제 취소·재결제 안내를 남겼고, 통관정보 비밀댓글도 등록을 마쳤어요. 12월 둘째 주 배송 답글을 기다리는 중입니다.",
+      n:"판매자 답글이 오면 취소·재결제 진행 (오늘 답이 없으면 비밀댓글로 한 번 더)",
+      logs:[
+        {at:"12/01 12:31", text:"블로그 비밀댓글 점검 — 댓글 61개, 내 스레드 변동 없음"},
+        {at:"12/01 09:30", text:"12/1 취소·재결제 안내 알림 확인"},
+        {at:"11/28 09:49", text:"통관정보 비밀댓글 등록 완료(자물쇠 확인)"},
+        {at:"11/27 20:44", text:"판매자가 결제 링크와 12/1 재결제 안내"}
+      ]},
+     {t:"Cettire 코트 카드 환불", s:"done", updated:"11/30 07:38",
+      d:"11/30 07:38 ‘환불 처리가 완료되었습니다’ 메일을 받았어요. 실결제 원금이 카드로 환불됐고 10% 보너스는 제외, 수수료·배송비·관세 공제는 없습니다. 카드 명세서 반영만 확인하면 끝이에요.",
+      n:"12월 카드 명세서에서 환불 입금 확인",
+      logs:[
+        {at:"11/30 07:38", text:"Cettire 환불 완료 메일 — 원금 카드 환불, 크레딧 표시 예정"},
+        {at:"11/26", text:"원카드 환불 승낙 · 독촉 메일 발송"},
+        {at:"11/23", text:"스토어 크레딧 대신 원카드 환불 요청"}
+      ]},
+     {t:"Sudio 이어폰", s:"wait", updated:"11/30 14:04",
+      d:"1차 V3 데님 블루 4개는 11/30 14:04 ‘배송됨’으로 바뀌었고(로젠택배, 영업일 2~3일), 2차 K2 Pro·무선충전기 등은 11/28 결제 완료 상태예요.",
+      n:"이번 주 도착 확인 — 2차 발송 메일도 함께 보기",
+      logs:[
+        {at:"11/30 14:04", text:"1차 V3 4개 배송됨 · 2차 주문은 결제 완료"},
+        {at:"11/28 01:26", text:"2차 주문(K2 Pro White·Ladd+ 등) 결제"},
+        {at:"11/23 21:51", text:"1차 V3 4개 주문"}
+      ]},
+     {t:"뉴발란스 미국 주문 4켤레", s:"wait", updated:"12/01 13:35",
+      d:"4켤레가 3켤레+1켤레로 나뉘어 발송됐어요. 3켤레는 미국 현지 12/02 도착 예정이고 1켤레는 출고 준비 중입니다. 12/14 한국 입국 전에 받아야 해요.",
+      n:"12/03 09:00 1차 도착 자동 확인 결과 보기",
+      logs:[
+        {at:"12/01 13:35", text:"배송 메일 점검 — 새 메일 없음, 3켤레 배송 중"},
+        {at:"11/30 21:07", text:"3켤레 미국 내 이동 확인 · 12/02 도착 예정, 1켤레 출고 준비"},
+        {at:"11/30 17:39", text:"발송 메일 수신 — 스팸함으로 들어감"}
+      ]},
+     {t:"아마존 반품 합의금", s:"wait", updated:"12/01 13:35",
+      d:"자동 지급 대상(Subclass A)이에요. 미국 번호가 없어 전자수령이 막혀 종이수표만 가능해 보류했고, 관리인 답장을 4시간마다 봅니다. Subclass B(12/01 마감)는 청구하지 않았어요.",
+      n:"관리인 답장이 오면 수령 방법 결정",
+      logs:[
+        {at:"12/01 13:35", text:"관리인 답장 없음 — Subclass B 마감 지남"},
+        {at:"11/21", text:"관리인에게 수령 방법 문의 — 접수 후 답장 대기"}
+      ]},
+     {t:"애플 스마트폰 AI 합의금", s:"urgent", due:"2026-12-21", updated:"12/01 13:35",
+      d:"기기당 소액 청구, 마감 12/21. 관리인은 ‘미국 거주자만’이라고 답했고, 청구 포털은 폰 사파리에서 직접 열어야 합니다.",
+      n:"아이폰 사파리에서 청구 포털 열어 청구",
+      logs:[
+        {at:"12/01 13:35", text:"청구 마감까지 20일 — 아직 청구 전"},
+        {at:"11/23", text:"관리인 ‘미국 거주자만’ 답변 확인"}
+      ]},
+     {t:"24S 탈퇴 답장", s:"wait", updated:"12/01 13:35",
       d:"안 쓰는 사이트를 정리할 때 요청한 24S 탈퇴 답장을 12시간마다 확인하고 있어요.",
-      n:"답장이 오면 회원 탈퇴 완료 확인"},
-     {t:"위시 · 부띠크 H 벨트 울코트 (wc007)", s:"info",
+      n:"답장이 오면 회원 탈퇴 완료 확인",
+      logs:[{at:"12/01 13:35", text:"답장 없음 — 감시 계속"}]},
+     {t:"위시 · 부띠크 H 벨트 울코트 (wc007)", s:"info", updated:"11/28 09:35",
       d:"울 100% / 블랙·화이트 / S·M. 추후 구매하려고 링크만 보관해 뒀어요.",
+      n:"살 때가 되면 링크로 열어 사이즈·재고 확인",
       u:"https://boutiqueh7.shop.blogpay.co.kr/good/product_view?goodNum=3712110"},
-     {t:"위시 · 삭스유스 양말", s:"info",
+     {t:"위시 · 삭스유스 양말", s:"info", updated:"11/28 09:35",
       d:"무압박·이중쿠션·히트 극세사·페이크삭스 세트. 추후 구매하려고 보관해 뒀어요.",
+      n:"살 때가 되면 링크로 열어 세트 구성 확인",
       u:"https://socksyouth.kr/category/%EC%A0%9C%ED%92%88/42/"}
    ]},
 
   {id:"lounge", name:"라운지", tag:"방콕 연말 여행", color:"#7a5af8",
    desc:"항공권 결정만 남았어요. 숙소는 그다음입니다.",
    tasks:[
-     {t:"항공권 날짜 결정", s:"urgent",
-      d:"12/24~28 왕복이 12/25~30 조합보다 훨씬 싸요. 단일 항공사 한 장으로 묶입니다.",
-      n:"12/24~28로 갈지 결정"},
-     {t:"12/1 유류할증료 인하 대기", s:"wait", due:"2026-12-01",
-      d:"12월 1일 유류할증료가 내려가면 총액 차이가 커져요. 그날 인하가 반영된 가격을 확인하고 결제 시점을 정할 계획입니다.",
-      n:"12/1 가격을 확인한 뒤 결제 시점 결정"},
-     {t:"제주항공 잔여석·수하물", s:"check",
-      d:"검색 화면은 잔여석 수를 표시하지 않아 좌석 확보와 위탁 수하물 조건이 아직 미확인이에요.",
-      n:"제주항공 공식 사이트에서 잔여석·수하물 확인"},
-     {t:"숙소 재예약", s:"check",
-      d:"10월에 잡았던 숙소는 11/1에 전액 환불 취소했어요. 12/24~28로 가면 3박만 예약하면 됩니다.",
-      n:"항공권 확정 뒤 3박 예약"},
-     {t:"대한항공 마일리지 조합", s:"info",
+     {t:"방콕 항공권 — 예산·일정 조율 대기", s:"check", updated:"12/01 10:27",
+      d:"12/1 유류할증료 인하가 반영돼 12/24~29 3인 직항이 제주 212만 · 이스타 221만 · 에어프레미아 공홈 라이트 226.7만(스탠다드 262.7만)까지 내려왔어요. 가격이 부담되신다 해서 예산·일정 조율을 기다리는 중입니다.",
+      n:"예산대와 날짜를 알려 주시면 그 자리에서 예매를 도와드려요",
+      logs:[
+        {at:"12/01 10:27", text:"에어프레미아 공홈 실조회 — 라이트 226.7만·스탠다드 262.7만 (검색 최저가보다 11만 저렴)"},
+        {at:"12/01 10:15", text:"유류할증료 인하 반영 — 제주 212만·이스타 221만, 어제보다 10~23만 하락"},
+        {at:"11/30 10:15", text:"12월 유류할증료 인하 확정 공시 (운임 인상이 인하 폭보다 큼)"}
+      ]},
+     {t:"제주항공 3석·수하물 확인", s:"check", updated:"12/01 10:15",
+      d:"검색 화면은 잔여석 수를 표시하지 않아 12/24~29 제주항공 3석 확보와 위탁 수하물 조건이 아직 미확인이에요.",
+      n:"제주항공 공식 사이트에서 3석·수하물 확인",
+      logs:[{at:"12/01 10:15", text:"제주항공 212만 확인 — 잔여석 수는 화면에 없음"}]},
+     {t:"숙소 재예약", s:"check", updated:"12/01 13:35",
+      d:"10월에 잡았던 숙소 3곳은 11/1에 전액 환불 취소했어요. 12/24~29로 가면 12/24~28 4박을 다시 잡아야 합니다.",
+      n:"항공권 확정 뒤 4박 예약",
+      logs:[{at:"12/01 13:35", text:"숙소 비어 있음 — 항공권 확정 뒤 예약"}]},
+     {t:"대한항공 마일리지 조합", s:"info", updated:"11/27",
       d:"보너스 항공권 1인분과 세금·유류 부담을 묶는 조합이 가능하고, 가는 편·오는 편 모두 보너스석이 있었어요.",
-      n:"현금 결제가와 나란히 놓고 비교"}
+      n:"현금 결제가와 나란히 놓고 비교",
+      logs:[{at:"11/27", text:"마일리지 조합과 현금 결제가 비교용으로 정리"}]}
    ]}
 ];
 
 var SCHEDULE = [
-  {date:"2026-11-30", time:"14:00", t:"Sudio V3 배송 확인", d:"자동 확인 예약. 아직 발송 전이면 고객센터 문의까지.", part:"shop"},
-  {date:"2026-12-01", t:"유류할증료 인하 반영 확인", d:"내려가면 총액 차이가 커요. 그날 가격을 보고 결제 시점을 정합니다.", part:"lounge"},
+  {date:"2026-12-01", t:"옥이마켓 코트 취소·재결제·배송 답변", d:"판매자 안내대로 12/1 변경 결제. 댓글 61개 그대로예요.", part:"shop"},
   {date:"2026-12-01", t:"아마존 합의금 Subclass B 마감", d:"‘A만’ 진행으로 청구하지 않기로 한 건입니다.", part:"shop", s:"hold"},
+  {date:"2026-12-02", t:"뉴발란스 3켤레 미국 도착 예정", d:"현지 12/02 도착 뒤 1켤레 발송과 함께 12/14 입국 전 수령 확인.", part:"shop"},
+  {date:"2026-12-03", time:"09:00", t:"뉴발란스 1차 도착 자동 확인", d:"1회 예약. 도착하지 않았으면 바로 UPS 조회로 넘어가요.", part:"shop"},
+  {date:"2026-12-04", time:"10:00", t:"Learning A-Z 자료 백업 확인", d:"자료 삭제 전에 내려받았는지 자동으로 확인해요.", part:"walnut"},
   {date:"2026-12-06", time:"23:59", t:"사이버외대 과제 PDF 마감", d:"PC·본인인증 필요. 기말 전 마지막 과제.", part:"study"},
   {date:"2026-12-06", t:"Learning A-Z 자료 삭제 예정", d:"만료 45일 무활동 기준. 그 전에 자료를 내려받아야 해요.", part:"walnut"},
   {date:"2026-12-07", t:"사이버외대 기말고사 시작", d:"12/07~12/18 9과목. 12/16은 21:05·23:00 연속.", part:"study"},
+  {date:"2026-12-14", t:"가족 한국 입국", d:"미국 주문 4켤레를 그 전에 받아 둬야 해요.", part:"shop"},
   {date:"2026-12-17", time:"23:59", t:"잡코리아 비즈머니 소멸", d:"쓸 공고를 그 전에 정해야 해요.", part:"walnut"},
   {date:"2026-12-21", t:"애플 합의금 청구 마감", d:"청구는 아이폰에서 직접 해야 합니다.", part:"shop"},
-  {date:"2026-12-24", t:"방콕 여행 출발 (12/24안)", d:"12/24~28 또는 12/25~30, 아직 미정이에요.", part:"lounge"},
+  {date:"2026-12-24", t:"방콕 여행 출발 (12/24안)", d:"12/24~29로 가면 212만부터. 12/25안과 아직 미정이에요.", part:"lounge"},
   {date:"2026-12-25", time:"10:00", t:"CapCut 구독 해지 알림", d:"해지 시점을 놓치지 않게 울리는 알림.", part:"etc"},
   {date:"2027-02-11", time:"09:00", t:"Praxis 5362 시험", d:"서울 시험장 · 09:00~11:30.", part:"study"}
 ];
 
 var WATCHES = [
-  {e:"✈️", t:"방콕 항공권 가격·잔여석", w:"매일 10:00"},
-  {e:"🧥", t:"옥이마켓 블로그 답글·결제창", w:"2시간마다"},
-  {e:"🧥", t:"Cettire 카드 환불 답장", w:"4시간마다"},
+  {e:"✈️", t:"방콕 12/24~29 · 12/25~30 항공권 가격·잔여석", w:"매일 10:00"},
+  {e:"🧥", t:"옥이마켓 블로그 비밀댓글·배송 답변", w:"2시간마다"},
+  {e:"👟", t:"뉴발란스 배송 메일", w:"4시간마다"},
+  {e:"👟", t:"뉴발란스 1차 도착 확인", w:"12/03 09:00 (1회)"},
   {e:"🎓", t:"ETS Praxis 답장", w:"4시간마다"},
   {e:"🏛️", t:"DC OSSE 답장", w:"4시간마다"},
   {e:"⚖️", t:"아마존 합의금 관리인 답장", w:"4시간마다"},
   {e:"🧹", t:"24S 탈퇴 답장", w:"12시간마다"},
-  {e:"🎧", t:"Sudio 배송 확인·문의", w:"11/30 14:00 (1회)"},
+  {e:"💬", t:"셋톡 피클 방 새 메시지", w:"5분마다"},
+  {e:"📚", t:"Learning A-Z 자료 백업 확인", w:"12/04 10:00 (1회)"},
   {e:"📱", t:"CapCut 구독 해지 알림", w:"12/25 10:00 (1회)"},
   {e:"⚖️", t:"아마존 수령방법 마감 알림", w:"2027-03-18 · 06-15"},
   {e:"☀️", t:"아침 브리핑", w:"매일 06:37"}
@@ -1303,10 +1427,13 @@ function ddayClass(iso){
   if(n<=21) return "warm";
   return "";
 }
-function taskCard(t){
+function taskCard(t, partId, idx){
   var st = ST[t.s] || ST.info;
   var dd = ddayText(t.due);
-  return '<article class="task">'
+  var nlog = (t.logs && t.logs.length) || 0;
+  var key = (partId === undefined || partId === null) ? ""
+    : ' data-task="'+esc(partId)+':'+(idx||0)+'" role="button" tabindex="0" aria-label="'+esc(t.t)+' 진행 내역 보기"';
+  return '<article class="task'+(key?' tappable':'')+'"'+key+'>'
     + '<div class="task-top"><span class="st '+st.cls+'">'+st.label+'</span>'
     + (dd ? '<span class="due '+ddayClass(t.due)+'">'+dd+'</span>' : '')
     + '</div>'
@@ -1314,6 +1441,8 @@ function taskCard(t){
     + (t.d ? '<p>'+esc(t.d)+'</p>' : '')
     + (t.n ? '<div class="next"><span>다음</span><div>'+esc(t.n)+'</div></div>' : '')
     + (t.u ? '<a class="wlink" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">상품 링크 ↗</a>' : '')
+    + '<div class="tap"><span class="tap-l">진행 내역'+(nlog?' '+nlog+'건':'')+' <i>▾</i></span>'
+    + '<span class="tap-t">'+(t.updated ? '최근 확인 '+esc(t.updated) : '')+'</span></div>'
     + '</article>';
 }
 function partTag(part){
@@ -1432,7 +1561,7 @@ function openPart(id){
   var html = '<div class="card" style="margin-bottom:10px">'
     + '<div style="font-size:12.5px;color:#6b7684;line-height:1.65">'+esc(p.desc||"")+'</div>'
     + '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">'+chips+'</div></div>'
-    + (tasks.length ? tasks.map(taskCard).join("") : '<div class="empty">이 파트에 등록된 업무는 따로 없어요.</div>')
+    + (tasks.length ? tasks.map(function(t,i){ return taskCard(t, id, i); }).join("") : '<div class="empty">이 파트에 등록된 업무는 따로 없어요.</div>')
     + '<button class="btn btn-ghost" style="margin-top:14px" data-goworkshop="'+id+'">작업실에서 크게 보기</button>';
   openSheet(p.name, p.tag + " · 업무 " + tasks.length + "건", html);
 }
@@ -1454,7 +1583,8 @@ function renderUrgent(){
   var rows = list.slice(0,4).map(function(x){
     var t = x.task, st = ST[t.s];
     var dd = ddayText(t.due) || "기한 없음";
-    return '<button class="row" data-open="'+x.part.id+'">'
+    var ti = x.part.tasks.indexOf(t);
+    return '<button class="row" data-task="'+x.part.id+':'+ti+'">'
       + '<span class="dot" style="background:'+st.color+'"></span>'
       + '<span class="rt"><b>'+esc(t.t)+'</b><small>'+esc(x.part.name)+' · '+st.label+'</small></span>'
       + '<span class="rd" style="color:'+(ddayNum(t.due)!==null && ddayNum(t.due)<=7 ? "#f04452":"#8b95a1")+'">'+dd+'</span>'
@@ -1464,18 +1594,32 @@ function renderUrgent(){
 }
 
 function renderSchedule(){
-  $("#todayTitle").textContent = "오늘은 등록된 일정이 없어요";
-  $("#todayDesc").textContent = "11/28(토) 주말이라 학원 일정은 비어 있고, 11/30(월) 14:00 Sudio 확인부터 다시 움직여요.";
+  var today = kstNow(true);
+  var todayLabel = dateShort(today) + "(" + weekday(today) + ")";
+  var todays = SCHEDULE.filter(function(s){ return s.date === today; });
+  var upcoming = SCHEDULE.filter(function(s){ return s.date > today; })
+    .sort(function(a,b){ return parseISO(a.date) - parseISO(b.date); });
+  var next = upcoming[0];
+  function when(s){ return dateShort(s.date) + "(" + weekday(s.date) + ")" + (s.time ? " " + s.time : ""); }
+  if(todays.length){
+    $("#todayTitle").textContent = "오늘 " + todayLabel + " 일정 " + todays.length + "건이에요";
+    $("#todayDesc").textContent = todays[0].t + "부터 확인하면 돼요."
+      + (next ? " 다음은 " + when(next) + " " + next.t + "이에요." : "");
+  } else {
+    $("#todayTitle").textContent = "오늘은 등록된 일정이 없어요";
+    $("#todayDesc").textContent = todayLabel + " 기준이에요."
+      + (next ? " 다음 일정은 " + when(next) + " " + next.t + "이에요." : " 예정된 일정이 모두 지나갔어요.");
+  }
   var sorted = SCHEDULE.slice().sort(function(a,b){ return parseISO(a.date) - parseISO(b.date); });
   $("#timeline").innerHTML = sorted.map(function(s){
     var p = PART_MAP[s.part] || PART_MAP.etc;
     var dd = ddayNum(s.date);
-    var when = dd===0 ? "오늘" : (dd>0 ? "D-"+dd : "지남");
+    var when2 = dd===0 ? "오늘" : (dd>0 ? "D-"+dd : "지남");
     return '<div class="tl">'
       + '<div class="tl-date"><b>'+dateShort(s.date)+'</b><span>'+weekday(s.date)+(s.time?" "+s.time:"")+'</span></div>'
       + '<div class="tl-body"><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p>'
       + '<div class="tl-foot">'+partTag(p)
-      + '<span class="tl-dday" style="color:'+(dd<=7?"#f04452":"#9aa3ad")+'">'+when+'</span></div>'
+      + '<span class="tl-dday" style="color:'+(dd<=7?"#f04452":"#9aa3ad")+'">'+when2+'</span></div>'
       + '</div></div>';
   }).join("");
 }
@@ -1488,7 +1632,7 @@ function renderWorkshop(){
   }).join("");
   var body = PARTS.filter(function(p){ return filter==="all" || filter===p.id; }).map(function(p){
     return '<h2 class="sec-title" style="margin-top:20px">'+esc(p.name)+' <span>'+p.tasks.length+'건 · '+esc(p.tag)+'</span></h2>'
-      + p.tasks.map(taskCard).join("");
+      + p.tasks.map(function(t,i){ return taskCard(t, p.id, i); }).join("");
   }).join("");
   $("#workshopBody").innerHTML = body;
 }
@@ -1925,6 +2069,58 @@ $("#motionBtn").addEventListener("click", function(){
 });
 
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
+
+/* ---------- task detail ---------- */
+function taskAt(key){
+  var a = String(key).split(":");
+  var p = PART_MAP[a[0]];
+  var i = parseInt(a[1], 10);
+  if(!p || !p.tasks || isNaN(i)) return null;
+  var t = p.tasks[i];
+  return t ? {part:p, task:t} : null;
+}
+function openTask(key){
+  var x = taskAt(key);
+  if(!x) return;
+  var t = x.task, p = x.part, st = ST[t.s] || ST.info;
+  var dd = ddayText(t.due);
+  var logs = (t.logs || []).slice();
+  var html = '<div class="card dtl">'
+    + '<div class="dtl-top"><span class="st '+st.cls+'">'+st.label+'</span>'
+    + '<span class="dtl-part"><i style="background:'+p.color+'"></i>'+esc(p.name)+'</span>'
+    + (dd ? '<span class="dtl-due">'+dd+(t.due?' · '+dateShort(t.due)+'('+weekday(t.due)+')':'')+'</span>' : '')
+    + '</div>'
+    + '<h3 class="dtl-t">'+esc(t.t)+'</h3>'
+    + (t.d ? '<p class="dtl-d">'+esc(t.d)+'</p>' : '')
+    + '<div class="dtl-meta"><span>최근 확인</span><b>'+esc(t.updated || "기록 없음")+'</b>'
+    + '<span>데이터 기준</span><b>'+esc(BASE_TIME)+'</b></div>'
+    + '</div>'
+    + '<h3 class="dtl-h">최근 진행 내역 <span>'+logs.length+'건</span></h3>'
+    + (logs.length
+      ? '<div class="card tlx">' + logs.map(function(l){
+          return '<div class="lg"><i></i><div><b>'+esc(l.at)+'</b><p>'+esc(l.text)+'</p></div></div>';
+        }).join("") + '</div>'
+      : '<div class="empty">아직 쌓인 기록이 없어요.</div>')
+    + (t.n ? '<h3 class="dtl-h">다음 할 일</h3><div class="card dtl-next"><span>다음</span><div>'+esc(t.n)+'</div></div>' : '')
+    + (t.u ? '<a class="wlink" style="margin-top:12px" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">상품 링크 열기 ↗</a>' : '')
+    + '<button class="btn btn-ghost" data-part="'+p.id+'" style="margin-top:14px">'+esc(p.name)+' 업무 전체 보기</button>';
+  openSheet(t.t, p.name + " · " + st.label, html);
+}
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-task]") : null;
+  if(!el) return;
+  /* 카드 안의 링크·버튼은 원래 동작을 살립니다. */
+  var inside = e.target.closest("a, button");
+  if(inside && inside !== el) return;
+  openTask(el.getAttribute("data-task"));
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  var el = document.activeElement;
+  if(!el || !el.hasAttribute || !el.hasAttribute("data-task")) return;
+  e.preventDefault();
+  openTask(el.getAttribute("data-task"));
+});
 
 /* ---------- init ---------- */
 applyMotion();
