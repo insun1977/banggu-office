@@ -2155,7 +2155,6 @@ $("#mapMore").addEventListener("click", function(){ MAP_SHOWN += MAP_STEP; rende
 var snowCv = document.getElementById("snow");
 var snowCtx = (snowCv && snowCv.getContext) ? snowCv.getContext("2d") : null;
 var snowRaf = null, snowFlakes = [], snowW = 0, snowH = 0, snowDpr = 1;
-var snowReduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 function snowMake(reset){
   var r = 0.8 + Math.random() * 1.4;
   return {x: Math.random() * snowW, y: reset ? Math.random() * snowH : -12, r: r,
@@ -2198,13 +2197,13 @@ function snowFrame(){
   snowRaf = requestAnimationFrame(snowFrame);
 }
 function snowStart(){
-  if(!snowCtx || snowReduce) return;
+  if(!snowCtx) return;
   if(!snowRaf){ snowResize(); snowRaf = requestAnimationFrame(snowFrame); }
 }
 window.addEventListener("resize", function(){ if(snowRaf) snowResize(); });
 document.addEventListener("visibilitychange", function(){
   if(document.hidden) snowStop();
-  else if(motionOn && !snowReduce) snowStart();
+  else if(motionOn) snowStart();
 });
 
 var motionOn = lsGet(MOTION_KEY, "1") !== "0";
